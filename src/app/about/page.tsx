@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import Image from '@/components/responsive-image';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Sparkles, Users, Target } from 'lucide-react';
 
@@ -16,7 +16,9 @@ export default function AboutPage() {
       <section className="grid md:grid-cols-2 gap-8 items-center">
         <div>
           <Image
-            src="https://placehold.co/800x600.png"
+            priority
+            sizes="(min-width: 1280px) 600px, (min-width: 768px) 46vw, 94vw"
+            src="/placeholders/800x600.png"
             alt="Elegant salon interior"
             width={800}
             height={600}
@@ -72,7 +74,8 @@ export default function AboutPage() {
           We invite you to experience the Luxe & Polish difference. Book an appointment today and let us pamper you with the finest beauty treatments in town.
         </p>
         <Image 
-            src="https://placehold.co/1200x400.png" 
+            sizes="(min-width: 1280px) 1200px, 94vw"
+            src="/placeholders/1200x400.png"
             alt="Salon exterior or inviting entrance"
             width={1200}
             height={400}

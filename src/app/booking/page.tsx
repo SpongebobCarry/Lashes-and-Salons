@@ -1,8 +1,7 @@
-import React, { Suspense } from "react";
 import BookingForm from "@/components/forms/BookingForm";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { CalendarDays, Info } from "lucide-react";
-import Image from "next/image";
+import Image from "@/components/responsive-image";
 
 export default function BookingPage() {
   return (
@@ -25,9 +24,7 @@ export default function BookingPage() {
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <Suspense fallback={<div>Loading form...</div>}>
-                <BookingForm />
-              </Suspense>
+              <BookingForm />
             </CardContent>
           </Card>
         </div>
@@ -51,7 +48,8 @@ export default function BookingPage() {
           
           <div className="rounded-lg overflow-hidden shadow-lg">
             <Image 
-              src="https://placehold.co/600x800.png" 
+              sizes="(min-width: 1280px) 600px, (min-width: 768px) 46vw, 94vw"
+              src="/placeholders/600x800.png"
               alt="Relaxing salon detail" 
               width={600} 
               height={800}

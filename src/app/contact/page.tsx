@@ -1,7 +1,7 @@
 import ContactForm from "@/components/forms/ContactForm";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Mail, Phone, MapPin } from "lucide-react";
-import Image from "next/image";
+import Image from "@/components/responsive-image";
 
 export default function ContactPage() {
   return (
@@ -61,7 +61,8 @@ export default function ContactPage() {
             <CardContent>
                 <div className="aspect-w-16 aspect-h-9 rounded-md overflow-hidden">
                     <Image 
-                        src="https://placehold.co/600x350.png" 
+                        sizes="(min-width: 1280px) 600px, (min-width: 768px) 46vw, 94vw"
+                        src="/placeholders/600x350.png"
                         alt="Map to Luxe & Polish"
                         width={600}
                         height={350}

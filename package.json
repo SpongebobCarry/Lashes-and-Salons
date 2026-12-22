@@ -3,7 +3,11 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "images": "node scripts/images.mjs",
+    "test:images": "node scripts/test-images.mjs",
+    "prebuild": "npm run images",
+    "pretypecheck": "npm run images",
+    "dev": "node scripts/images.mjs --dev",
     "genkit:dev": "genkit start -- tsx src/ai/dev.ts",
     "genkit:watch": "genkit start -- tsx --watch src/ai/dev.ts",
     "build": "next build",
@@ -12,6 +16,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "sharp": "0.34.2",
     "@genkit-ai/googleai": "^1.8.0",
     "@genkit-ai/next": "^1.8.0",
     "@hookform/resolvers": "^4.1.3",

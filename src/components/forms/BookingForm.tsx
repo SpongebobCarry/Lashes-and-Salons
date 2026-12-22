@@ -23,14 +23,20 @@ import {
 } from "@/components/ui/form";
 import { useToast } from "@/hooks/use-toast";
 import { handleBookingRequest } from "@/app/actions";
-import { useState, useTransition } from "react";
+import { Suspense, useEffect, useTransition } from "react";
 import { useSearchParams } from "next/navigation";
+
+function ServiceSelection({ select }: { select: (service: BookingFormValues["service"]) => void }) {
+  const service = useSearchParams().get("service");
+  useEffect(() => {
+    if (service === "lashes" || service === "nails" || service === "both") select(service);
+  }, [service, select]);
+  return null;
+}
 
 export default function BookingForm() {
   const { toast } = useToast();
   const [isPending, startTransition] = useTransition();
-  const searchParams = useSearchParams();
-  const preselectedService = searchParams.get('service') as BookingFormValues['service'] | null;
 
   const form = useForm<BookingFormValues>({
     resolver: zodResolver(BookingFormSchema),
@@ -38,7 +44,7 @@ export default function BookingForm() {
       name: "",
       email: "",
       phone: "",
-      service: preselectedService || undefined,
+      service: undefined,
       preferredDate: "",
       preferredTime: "",
       message: "",
@@ -116,7 +122,10 @@ export default function BookingForm() {
           render={({ field }) => (
             <FormItem>
               <FormLabel>Select Service</FormLabel>
-              <Select onValueChange={field.onChange} defaultValue={field.value}>
+              <Suspense fallback={null}>
+                <ServiceSelection select={field.onChange} />
+              </Suspense>
+              <Select onValueChange={field.onChange} value={field.value ?? ""}>
                 <FormControl>
                   <SelectTrigger>
                     <SelectValue placeholder="Choose a service" />

@@ -1,4 +1,4 @@
-import Image from 'next/image';
+import Image from '@/components/responsive-image';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Eye, HandIcon as Hand, Sparkles } from 'lucide-react';
@@ -9,7 +9,7 @@ const services = [
     title: 'Lash Extensions',
     description: 'Enhance your natural beauty with our premium lash extensions, meticulously applied by expert technicians for a stunning, long-lasting look.',
     icon: Eye,
-    image: 'https://placehold.co/600x400.png',
+    image: '/placeholders/600x400.png',
     imageHint: 'eyelash extensions',
     link: '/booking?service=lashes',
   },
@@ -17,17 +17,17 @@ const services = [
     title: 'Nail Art & Care',
     description: 'Indulge in luxurious manicures and pedicures. From classic styles to intricate nail art, we use high-quality products for healthy, beautiful nails.',
     icon: Hand,
-    image: 'https://placehold.co/600x400.png',
+    image: '/placeholders/600x400.png',
     imageHint: 'manicure nails',
     link: '/booking?service=nails',
   },
 ];
 
 const galleryImages = [
-  { src: 'https://placehold.co/400x300.png', alt: 'Elegant lash design', hint: 'lash design' },
-  { src: 'https://placehold.co/400x300.png', alt: 'Artistic nail art', hint: 'nail art' },
-  { src: 'https://placehold.co/400x300.png', alt: 'Relaxing salon atmosphere', hint: 'salon interior' },
-  { src: 'https://placehold.co/400x300.png', alt: 'Happy client with new lashes', hint: 'client lashes' },
+  { src: '/placeholders/400x300.png', alt: 'Elegant lash design', hint: 'lash design' },
+  { src: '/placeholders/400x300.png', alt: 'Artistic nail art', hint: 'nail art' },
+  { src: '/placeholders/400x300.png', alt: 'Relaxing salon atmosphere', hint: 'salon interior' },
+  { src: '/placeholders/400x300.png', alt: 'Happy client with new lashes', hint: 'client lashes' },
 ];
 
 export default function HomePage() {
@@ -55,7 +55,9 @@ export default function HomePage() {
             <div className="md:flex">
                 <div className="md:w-1/2">
                     <Image
-                        src="https://placehold.co/800x600.png"
+                        priority
+                        sizes="(min-width: 1280px) 600px, (min-width: 768px) 46vw, 94vw"
+                        src="/placeholders/800x600.png"
                         alt="Beautiful salon interior"
                         width={800}
                         height={600}
@@ -91,7 +93,7 @@ export default function HomePage() {
               </CardHeader>
               <CardContent className="flex-grow flex flex-col">
                 <div className="relative w-full h-64 mb-4 rounded-md overflow-hidden">
-                  <Image src={service.image} alt={service.title} layout="fill" objectFit="cover" data-ai-hint={service.imageHint} />
+                  <Image sizes="(min-width: 1280px) 542px, (min-width: 768px) 44vw, 88vw" src={service.image} alt={service.title} fill style={{ objectFit: "cover" }} data-ai-hint={service.imageHint} />
                 </div>
                 <CardDescription className="text-muted-foreground text-center mb-6 flex-grow">
                   {service.description}
@@ -112,6 +114,7 @@ export default function HomePage() {
           {galleryImages.map((image, index) => (
             <div key={index} className="rounded-lg overflow-hidden shadow-lg aspect-w-1 aspect-h-1 hover:scale-105 transition-transform duration-300">
               <Image 
+                sizes="(min-width: 768px) 23vw, 45vw"
                 src={image.src} 
                 alt={image.alt} 
                 width={400} 
